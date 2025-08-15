@@ -1,0 +1,29 @@
+package interviewPrograms;
+
+public class Panagram {
+	public static boolean isPanagram(String s)
+	{
+		int[] ar = new int[26];
+		
+		for (int i = 0; i < s.length(); i++) {
+			char ch = s.charAt(i);
+			if (ch>='a'&&ch<='z') {
+				ar[ch-97]++;
+			}
+			else if (ch>='A'&&ch<='Z') {
+				ar[ch-65]++;
+			}
+		}
+		for (int i = 0; i < ar.length; i++) {
+			if (ar[i]==0) {
+				return false;
+			}
+		}
+		return true;
+	}
+	public static void main(String[] args) {
+		String s = "The quick brown fox jumps over the lazy dog";
+		
+		System.out.println(isPanagram(s));
+	}
+}
